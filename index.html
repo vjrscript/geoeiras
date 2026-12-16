@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEOeiras: Inteligência Territorial</title>
+<meta name="claude:search" content="Site do GEOeiras, plataforma independente de inteligência territorial para Oeiras, Piauí, com mapa interativo do Google Earth Engine. Apresenta os temas (uso do solo, fogo, chuva, calor, socioeconomia), as fontes de dados e uma página sobre o idealizador. Visual nas cores azul, amarelo e vermelho da bandeira do município.">
+<meta name="description" content="GEOeiras: dados ambientais, climáticos, econômicos e sociais de Oeiras (PI) num mapa interativo, para apoiar decisões sobre o território.">
+<link rel="icon" type="image/png" href="assets/logo_icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--azul:#313193;--amarelo:#FEF200;--vermelho:#EB1F20;
+--bg:light-dark(#ffffff,#0d0d2b);--ink:light-dark(#16163a,#eef0ff);--soft:light-dark(#f3f3fb,#16164a);--line:light-dark(#dcdcef,#2c2c6e);--mut:light-dark(#4a4a6a,#b9bbe0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.08;margin:0 0 .5em;font-weight:800}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:19px;line-height:1.25}
+p{margin:0 0 1em;max-width:68ch}
+
+/* barra de navegação */
+header{position:sticky;top:0;z-index:5;background:var(--azul);color:#fff;border-bottom:4px solid var(--amarelo)}
+header .w{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+header img{height:40px;display:block}
+nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:6px;font-weight:600;font-size:15px}
+nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.14);outline:none}
+nav a.app{background:var(--amarelo);color:var(--azul)}
+@media(max-width:700px){header .w{padding-block:8px}nav{margin-left:0;width:100%}}
+
+/* início */
+.hero{background:var(--azul);color:#fff}
+.hero .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:center;padding-block:56px 64px}
+.hero p{font-size:18px;color:#e4e4ff}
+.hero .marca{display:inline-block;background:var(--amarelo);color:var(--azul);font-weight:800;padding:3px 10px;border-radius:4px;font-size:14px;margin-bottom:16px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:8px;font-weight:800;text-decoration:none;border:2px solid var(--amarelo)}
+.btn.p{background:var(--amarelo);color:var(--azul)}
+.btn.s{color:#fff}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.faixa{height:10px;background:linear-gradient(var(--amarelo) 0 30%,var(--vermelho) 30% 70%,var(--amarelo) 70%)}
+.mapa{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#20206e;border:3px solid var(--amarelo);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mapa .aviso{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:#d8d8ff;font-size:15px}
+@media(max-width:900px){.hero .w{grid-template-columns:minmax(0,1fr);padding-block:36px 44px}}
+
+/* app em destaque */
+#app{padding-block:56px;background:var(--soft)}
+#app .quadro{position:relative;height:min(82vh,820px);min-height:520px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#20206e}
+#app iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.nota{font-size:14px;color:var(--mut);margin-top:12px}
+
+/* plataforma */
+section{padding-block:64px}
+.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+@media(max-width:900px){.grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grade{grid-template-columns:minmax(0,1fr)}}
+.tema{background:var(--soft);border-radius:10px;padding:22px;border-top:6px solid var(--azul)}
+.tema:nth-child(3n+2){border-top-color:var(--amarelo)}.tema:nth-child(3n){border-top-color:var(--vermelho)}
+.tema p{margin:0;color:var(--mut);font-size:15.5px}
+table{width:100%;border-collapse:collapse;margin-top:24px;font-size:15.5px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:600}
+td:first-child{font-weight:600}
+.passos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px;counter-reset:p}
+.passos div{padding:20px;border:2px solid var(--line);border-radius:10px}
+.passos b{display:block;font-size:17px;margin-bottom:6px}
+@media(max-width:760px){.passos{grid-template-columns:minmax(0,1fr)}}
+
+/* sobre mim */
+#sobre-mim{background:var(--azul);color:#fff}
+#sobre-mim .w{display:grid;grid-template-columns:260px minmax(0,1fr);gap:44px;align-items:start}
+@media(max-width:760px){#sobre-mim .w{grid-template-columns:minmax(0,1fr)}}
+.foto{aspect-ratio:1;border-radius:50%;border:6px solid var(--amarelo);background:#24247a;display:grid;max-width:260px;overflow:hidden}
+.foto img{width:100%;height:100%;object-fit:cover}
+#sobre-mim p{color:#e6e6ff}
+.lacuna{display:inline-block;border:2px dashed var(--amarelo);color:var(--amarelo);border-radius:6px;padding:2px 8px;font-size:15px}
+.bloco-lacuna{border:2px dashed var(--amarelo);border-radius:10px;padding:16px 18px;color:#f0f0ff;margin-bottom:16px}
+.contatos{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.contatos a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;background:rgba(255,255,255,.12);text-decoration:none;font-weight:600;overflow-wrap:anywhere}.contatos a:hover,.contatos a:focus-visible{background:var(--amarelo);color:var(--azul);outline:none}
+
+footer{background:#1d1d5c;color:#d6d6f5;padding-block:36px;font-size:14.5px}
+footer .w{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer img{height:44px}
+footer p{margin:0}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="w">
+    <a href="#inicio" aria-label="GEOeiras, início"><img src="assets/logo_horizontal_fundo_azul.svg" alt="GEOeiras: Inteligência Territorial"></a>
+    <nav aria-label="Seções">
+      <a href="#inicio">Início</a>
+      <a href="#plataforma">Sobre a plataforma</a>
+      <a href="#dados">Fontes de dados</a>
+      <a href="#sobre-mim">Sobre mim</a>
+      <a class="app" href="https://ee-vicethe.projects.earthengine.app/view/observatorio-socioambiental-de-oeiras" target="_blank" rel="noopener">Abrir o app</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="hero" id="inicio">
+  <div class="w">
+    <div>
+      <span class="marca">Oeiras, Piauí</span>
+      <h1>O território de Oeiras em dados, num só mapa</h1>
+      <p>O GEOeiras reúne informações ambientais, climáticas, econômicas e sociais do município de Oeiras (PI) numa plataforma aberta e gratuita, para quem precisa entender o território e tomar decisões sobre ele.</p>
+      <div class="btns">
+        <a class="btn p" href="#app">Explorar o mapa</a>
+        <a class="btn s" href="#plataforma">Como funciona</a>
+      </div>
+    </div>
+    <div class="mapa">
+      <div class="aviso">Carregando o mapa interativo…</div>
+      <iframe src="https://ee-vicethe.projects.earthengine.app/view/observatorio-socioambiental-de-oeiras" title="Prévia do GEOeiras no Google Earth Engine" loading="lazy" tabindex="-1"></iframe>
+    </div>
+  </div>
+</div>
+<div class="faixa" aria-hidden="true"></div>
+
+<div id="app">
+  <div class="w">
+    <h2>Mapa interativo</h2>
+    <p>Escolha um tema no painel à esquerda, mude o ano e clique no mapa para ver os valores de cada setor censitário.</p>
+    <div class="quadro">
+      <div class="mapa aviso" style="position:absolute;inset:0;border:0;box-shadow:none">Se o mapa não aparecer, use o botão “Abrir o app”.</div>
+      <iframe src="https://ee-vicethe.projects.earthengine.app/view/observatorio-socioambiental-de-oeiras" title="GEOeiras: mapa interativo de Oeiras (PI)" loading="lazy" allowfullscreen></iframe>
+    </div>
+    <p class="nota">O mapa roda no Google Earth Engine e pode levar alguns segundos para carregar. <a href="https://ee-vicethe.projects.earthengine.app/view/observatorio-socioambiental-de-oeiras" target="_blank" rel="noopener">Abrir em tela cheia</a>.</p>
+  </div>
+</div>
+
+<section id="plataforma">
+  <div class="w">
+    <h2>Seis temas para ler o município</h2>
+    <p>Cada tema é um menu do mapa. Os dados são processados de antemão no Google Earth Engine, por isso a consulta é rápida mesmo pelo celular.</p>
+    <div class="grade" id="temas"></div>
+  </div>
+</section>
+
+<section id="dados" style="padding-top:0">
+  <div class="w">
+    <h2>Fontes públicas e abertas</h2>
+    <p>Todos os dados vêm de instituições públicas ou de iniciativas abertas reconhecidas. A plataforma não produz dados novos: organiza, recorta para Oeiras e apresenta.</p>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Fonte</th><th>O que fornece</th><th>Período</th></tr></thead>
+      <tbody id="fontes"></tbody>
+    </table>
+    </div>
+    <h2 style="margin-top:56px">Como usar</h2>
+    <div class="passos">
+      <div><b>Escolha o tema</b>Uso do solo, fogo, chuva, calor ou socioeconomia, no painel lateral do mapa.</div>
+      <div><b>Ajuste o ano</b>Compare períodos para ver o que mudou no território ao longo das décadas.</div>
+      <div><b>Clique no mapa</b>Veja os números do setor censitário e das camadas ativas no ponto escolhido.</div>
+    </div>
+  </div>
+</section>
+
+<section id="sobre-mim">
+  <div class="w">
+    <div class="foto" id="foto"><img src="assets/foto.jpg" alt="Foto de Vicente Sousa Júnior"></div>
+    <div>
+      <h2>Sobre mim</h2>
+      <p style="font-size:19px;color:#fff">Olá, sou <strong>Vicente Sousa Júnior</strong>, natural de Oeiras e idealizador do GEOeiras.</p>
+      <p>Sou engenheiro cartógrafo e agrimensor, com doutorado em Desenvolvimento e Meio Ambiente. Atualmente sou Executivo Público Ambiental I na SEMAD-GO e pesquisador da FGVAgro.</p>
+      <p>Trabalho principalmente com sensoriamento remoto e dados geoambientais, mas sempre busco integrá-los a dados econômicos, sociais e culturais. O GEOeiras nasce dessa vontade de olhar para a minha terra com esses dados juntos.</p>
+      <p>Tenho dois amores: Iarla e Aurora.</p>
+      <p>O GEOeiras é uma iniciativa pessoal e independente, sem vínculo com as instituições em que atuo.</p>
+      <div class="contatos">
+        <a href="mailto:vicentepsj@outlook.com">vicentepsj@outlook.com</a>
+        <a href="https://www.linkedin.com/in/vicente-de-paula-sousa-j%C3%BAnior-7297a8144/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://busca-cv-lattes.cnpq.br/curriculo/7034401551588126" target="_blank" rel="noopener">Currículo Lattes</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="w">
+    <img src="assets/logo_horizontal_fundo_azul.svg" alt="GEOeiras">
+    <p>Iniciativa independente de Vicente Sousa Júnior. Dados de MapBiomas, CHIRPS, Landsat, NASA FIRMS, IBGE e Observatório da Agricultura Familiar.<br>Os dados podem conter imprecisões; confira as fontes originais antes de decisões formais.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const temas = [
+    ['Visão geral','Área, setores urbanos e rurais, vegetação nativa, área queimada e as normais de chuva e temperatura.'],
+    ['Uso do solo','Mapa de cobertura e uso da terra de 1985 a 2025, área por classe e perda de vegetação nativa por setor.'],
+    ['Fogo e desmatamento','Área queimada por ano, focos de calor, frequência de fogo e onde a vegetação foi perdida ou recuperada.'],
+    ['Chuva e seca','Chuva do ano comparada à normal, últimos 36 meses, índice de seca SPI e dias sem chuva.'],
+    ['Temperatura e calor','Ilhas de calor na cidade, temperatura de superfície e do ar, ondas de calor e qualidade do ar.'],
+    ['Socioeconomia','Setores do Censo 2022, rebanhos e lavouras desde 1974, crédito Pronaf e agricultura familiar.']
+  ];
+  document.getElementById('temas').innerHTML = temas.map(([t,d]) => `<div class="tema"><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+  const fontes = [
+    ['MapBiomas Coleção 11','Cobertura e uso da terra','1985–2025'],
+    ['MapBiomas Fogo Coleção 5.1','Área queimada anual','Anual, desde 1985'],
+    ['MapBiomas Atmosfera Coleção 2','Chuva, temperatura do ar, ondas de calor, PM2.5 e PM10','1985–2025'],
+    ['CHIRPS (UCSB)','Chuva diária por satélite, para os meses mais recentes','2026 em diante'],
+    ['Landsat 8 e 9 (USGS/NASA)','Temperatura de superfície e ilhas de calor','2021–2025'],
+    ['NASA FIRMS','Focos de calor ativos','Desde 2000'],
+    ['IBGE Censo 2022','População e características por setor censitário','2022'],
+    ['IBGE PAM e PPM','Lavouras e rebanhos do município','1974–2025'],
+    ['Observatório da Agricultura Familiar','Crédito Pronaf custeio e unidades no CAF','Série disponível']
+  ];
+  document.getElementById('fontes').innerHTML = fontes.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('');
+}
+</script>
+</body>
+</html>
