@@ -63,6 +63,7 @@ section{padding-block:64px}
 @media(max-width:560px){.grade{grid-template-columns:minmax(0,1fr)}}
 .tema{background:var(--soft);border-radius:10px;padding:22px;border-top:6px solid var(--azul)}
 .tema:nth-child(3n+2){border-top-color:var(--amarelo)}.tema:nth-child(3n){border-top-color:var(--vermelho)}
+.tema:last-child:nth-child(3n+1){grid-column:1/-1}
 .tema p{margin:0;color:var(--mut);font-size:15.5px}
 table{width:100%;border-collapse:collapse;margin-top:24px;font-size:15.5px}
 th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -140,7 +141,7 @@ footer p{margin:0}
 
 <section id="plataforma">
   <div class="w">
-    <h2>Seis temas para ler o município</h2>
+    <h2>Sete temas para ler o município</h2>
     <p>Cada tema é um menu do mapa. Os dados são processados de antemão no Google Earth Engine, por isso a consulta é rápida mesmo pelo celular.</p>
     <div class="grade" id="temas"></div>
   </div>
@@ -158,7 +159,7 @@ footer p{margin:0}
     </div>
     <h2 style="margin-top:56px">Como usar</h2>
     <div class="passos">
-      <div><b>Escolha o tema</b>Uso do solo, fogo, chuva, calor ou socioeconomia, no painel lateral do mapa.</div>
+      <div><b>Escolha o tema</b>Uso do solo, fogo, chuva, calor, socioeconomia ou CAR, no painel lateral do mapa.</div>
       <div><b>Ajuste o ano</b>Compare períodos para ver o que mudou no território ao longo das décadas.</div>
       <div><b>Clique no mapa</b>Veja os números do setor censitário e das camadas ativas no ponto escolhido.</div>
     </div>
@@ -188,7 +189,7 @@ footer p{margin:0}
 <footer>
   <div class="w">
     <img src="assets/logo_horizontal_fundo_azul.svg" alt="GEOeiras">
-    <p>Iniciativa independente de Vicente Sousa Júnior. Dados de MapBiomas, CHIRPS, Landsat, NASA FIRMS, IBGE e Observatório da Agricultura Familiar.<br>Os dados podem conter imprecisões; confira as fontes originais antes de decisões formais.</p>
+    <p>Iniciativa independente de Vicente Sousa Júnior. Dados de MapBiomas, CHIRPS, Landsat, NASA FIRMS, IBGE, SICAR e Observatório da Agricultura Familiar.<br>Os dados podem conter imprecisões; confira as fontes originais antes de decisões formais.</p>
   </div>
 </footer>
 
@@ -200,7 +201,8 @@ footer p{margin:0}
     ['Fogo e desmatamento','Área queimada por ano, focos de calor, frequência de fogo e onde a vegetação foi perdida ou recuperada.'],
     ['Chuva e seca','Chuva do ano comparada à normal, últimos 36 meses, índice de seca SPI e dias sem chuva.'],
     ['Temperatura e calor','Ilhas de calor na cidade, temperatura de superfície e do ar, ondas de calor e qualidade do ar.'],
-    ['Socioeconomia','Setores do Censo 2022, rebanhos e lavouras desde 1974, crédito Pronaf e agricultura familiar.']
+    ['Socioeconomia','Setores do Censo 2022, rebanhos e lavouras desde 1974, crédito Pronaf e agricultura familiar.'],
+    ['CAR: Reserva Legal e APP','Imóveis do Cadastro Ambiental Rural e uma triagem da vegetação nativa nas áreas de Reserva Legal e de Preservação Permanente.']
   ];
   document.getElementById('temas').innerHTML = temas.map(([t,d]) => `<div class="tema"><h3>${t}</h3><p>${d}</p></div>`).join('');
 
@@ -213,6 +215,7 @@ footer p{margin:0}
     ['NASA FIRMS','Focos de calor ativos','Desde 2000'],
     ['IBGE Censo 2022','População e características por setor censitário','2022'],
     ['IBGE PAM e PPM','Lavouras e rebanhos do município','1974–2025'],
+    ['SICAR (Cadastro Ambiental Rural)','Imóveis rurais, Reserva Legal e APP declaradas','Base atual'],
     ['Observatório da Agricultura Familiar','Crédito Pronaf custeio e unidades no CAF','Série disponível']
   ];
   document.getElementById('fontes').innerHTML = fontes.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('');
